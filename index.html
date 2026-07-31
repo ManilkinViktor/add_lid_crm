@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Добавление лида в CRM</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel">
+        <h1>Добавить лид в CRM</h1>
+        <p class="subtitle">Форма для регистрации нового клиента и отслеживания сделки.</p>
+
+        <form data-lead-form class="lead-form">
+          <label>
+            <span>Имя клиента</span>
+            <input name="name" type="text" placeholder="Иван Иванов" required />
+          </label>
+
+          <label>
+            <span>Номер телефона</span>
+            <input name="phone" type="tel" inputmode="tel" placeholder="+7 (999) 123-45-67" required />
+          </label>
+
+          <label>
+            <span>Источник лида</span>
+            <select name="source">
+              <option value="Холодный">Холодный</option>
+              <option value="Тёплый">Тёплый</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Ответственный</span>
+            <select name="responsible">
+              <option value="Лидоруб">Лидоруб</option>
+              <option value="МОП">МОП</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Этап сделки</span>
+            <select name="stage">
+              <option value="Новый лид">Новый лид</option>
+              <option value="Квалифицирован">Квалифицирован</option>
+              <option value="Назначена консультация">Назначена консультация</option>
+              <option value="Отказ">Отказ</option>
+            </select>
+          </label>
+
+          <label class="checkbox-row">
+            <input name="requestedTz" type="checkbox" />
+            <span>Запрошено ТЗ</span>
+          </label>
+
+          <button type="submit">Сохранить</button>
+          <p class="error-message" data-error hidden></p>
+        </form>
+      </section>
+
+      <section class="panel panel--secondary">
+        <div class="section-heading">
+          <h2>Список лидов</h2>
+          <span class="lead-count" data-lead-count>0</span>
+        </div>
+        <div class="lead-list" data-leads-list></div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
